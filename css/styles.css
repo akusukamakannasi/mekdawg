@@ -1,0 +1,384 @@
+/* ==========================================================================
+   CRUNCHBITE — Street-Food Editorial Design System, Mobile & Animations
+   ========================================================================== */
+
+:root {
+  --cb-cream: #F8F5EE;
+  --cb-cream-deep: #EDE7DA;
+  --cb-ink: #161616;
+  --cb-chili: #E03A24;
+  --cb-chili-dark: #C02C18;
+  --cb-mustard: #F4B400;
+  --cb-mustard-dark: #D69D00;
+  --cb-mint: #18864B;
+}
+
+/* Prevent horizontal overflow without breaking position:sticky on mobile */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Subtle tactile paper texture */
+body {
+  background-color: var(--cb-cream);
+  background-image: radial-gradient(rgba(22, 22, 22, 0.085) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--cb-ink);
+  -webkit-tap-highlight-color: rgba(244, 180, 0, 0.28);
+}
+
+/* Fluid Editorial Display Typography */
+.hero-display {
+  font-size: clamp(2.15rem, 8.6vw, 4.125rem);
+  line-height: 0.98;
+}
+
+.page-display {
+  font-size: clamp(1.85rem, 7vw, 3rem);
+  line-height: 1.02;
+}
+
+.section-display {
+  font-size: clamp(1.5rem, 5.5vw, 2.25rem);
+  line-height: 1.08;
+}
+
+/* Lenis smooth scroll base hygiene */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cb-cream);
+  border-left: 2px solid var(--cb-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cb-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cb-chili);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Momentum horizontal touch scrolling for mobile filter rows */
+.touch-scroll-row {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+}
+
+.touch-scroll-row > * {
+  scroll-snap-align: start;
+}
+
+/* Top Scroll Progress Indicator (GPU scaleX) */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cb-chili) 0%, var(--cb-mustard) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* Dynamic Sticky Navbar Elevation */
+.site-navbar {
+  transition: box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.site-navbar.is-scrolled {
+  box-shadow: 0 4px 0 var(--cb-ink);
+}
+
+/* Mobile Slide-Down Drawer */
+.mobile-drawer-panel {
+  will-change: transform, opacity;
+  transform: translate3d(0, -14px, 0);
+  opacity: 0;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+.mobile-drawer-panel.is-open {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Mobile Bottom-Sheet Entrance */
+.bottom-sheet-card {
+  will-change: transform, opacity;
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+@media (max-width: 639px) {
+  .bottom-sheet-card.is-sheet-entering {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0.9;
+  }
+}
+
+/* Tactile interactive button press states */
+.tactile-btn {
+  border: 2px solid var(--cb-ink);
+  box-shadow: 3px 3px 0px #161616;
+  transition:
+    transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 120ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 150ms ease,
+    color 150ms ease;
+  touch-action: manipulation;
+}
+
+.tactile-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #161616;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #161616;
+}
+
+.tactile-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: 1px 1px 0px #161616;
+}
+
+.tactile-card {
+  border: 2px solid var(--cb-ink);
+  box-shadow: 4px 4px 0px #161616;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .tactile-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px #161616;
+  }
+}
+
+/* Quick Add feedback state */
+.quick-add-btn.is-added {
+  background-color: var(--cb-mint) !important;
+  color: var(--cb-cream) !important;
+}
+
+/* Floating Cart Badge Pulse */
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.animate-badge-pulse {
+  animation: badgePulse 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Floating Back to Top Button */
+.back-to-top-btn {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 120ms ease;
+}
+
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.back-to-top-btn.is-visible:hover {
+  transform: translate3d(-1px, -2px, 0);
+}
+
+/* Street-food marquee ticker */
+@keyframes tickerScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes cardPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-pop {
+  animation: cardPop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Bidirectional Scroll-Reveal (Fade In Down / Crisp Fade Out Up) */
+.reveal-on-scroll,
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: 0ms;
+}
+
+.reveal-on-scroll.is-revealed,
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Preserve snappy tactile card hover when revealed on hover-capable devices */
+@media (hover: hover) {
+  .tactile-card.reveal-on-scroll.is-revealed:hover,
+  .tactile-card[data-reveal].is-revealed:hover {
+    transform: translate3d(-2px, -2px, 0);
+    box-shadow: 6px 6px 0px #161616;
+    transition:
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
+  }
+}
+
+/* Signature Multi-Page Curtain & Staggered Reveal (GPU transform & opacity only) */
+.curtain-layer {
+  will-change: transform;
+  transform: translate3d(0, 105%, 0);
+}
+
+.page-stage {
+  will-change: transform, opacity;
+  transition: transform 170ms cubic-bezier(0.4, 0, 1, 1), opacity 170ms ease;
+}
+
+.page-stage.is-exiting {
+  opacity: 0.25;
+  transform: translate3d(0, -12px, 0);
+}
+
+.page-enter-block {
+  will-change: transform, opacity;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+}
+
+.page-enter-block.is-entering {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+/* Order Tracker Pulse */
+@keyframes trackerPing {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.16); opacity: 0.85; }
+}
+
+.tracker-active-dot {
+  animation: trackerPing 1.3s ease-in-out infinite;
+}
+
+/* Receipt serrated edge effect */
+.receipt-zigzag {
+  background-image:
+    linear-gradient(135deg, #FFFFFF 50%, transparent 50%),
+    linear-gradient(225deg, #FFFFFF 50%, transparent 50%);
+  background-position: bottom left;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .animate-card-pop,
+  .animate-badge-pulse,
+  .tracker-active-dot {
+    animation: none !important;
+  }
+
+  .curtain-layer,
+  .page-stage,
+  .page-enter-block,
+  .reveal-on-scroll,
+  [data-reveal],
+  .back-to-top-btn,
+  .scroll-progress-bar,
+  .mobile-drawer-panel,
+  .bottom-sheet-card {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .page-stage.is-exiting,
+  .page-enter-block.is-entering,
+  .reveal-on-scroll,
+  [data-reveal],
+  .mobile-drawer-panel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

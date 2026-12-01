@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CRUNCHBITE — Smash Burgers &amp; Loud Street Food</title>
+  <meta name="description" content="CrunchBite serves smashed beef burgers, ultra-crispy fried chicken, loaded fries, and cold sodas with bold street-food energy." />
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (UI Headings), Plus Jakarta Sans (Body), JetBrains Mono (Prices & Receipts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F5EE',
+            'cream-deep': '#EDE7DA',
+            ink: '#161616',
+            chili: '#E03A24',
+            'chili-dark': '#C02C18',
+            mustard: '#F4B400',
+            'mustard-dark': '#D69D00',
+            mint: '#18864B',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'hard-xs': '2px 2px 0px #161616',
+            'hard-sm': '3px 3px 0px #161616',
+            'hard': '4px 4px 0px #161616',
+            'hard-lg': '6px 6px 0px #161616',
+            'hard-chili': '4px 4px 0px #E03A24',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Design Tokens & Animations -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Lucide Icons & Lenis Smooth Scroll via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+</head>
+<body class="font-sans antialiased selection:bg-chili selection:text-cream min-h-screen flex flex-col">
+
+  <!-- ==================== TOP SCROLL PROGRESS BAR ==================== -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ==================== LAYERED EDITORIAL PAGE TRANSITION CURTAIN ==================== -->
+  <div id="pageTransitionCurtain" class="fixed inset-0 z-[55] pointer-events-none overflow-hidden" aria-hidden="true">
+    <div id="curtainLayerAccent" class="curtain-layer absolute inset-0 bg-mustard border-t-4 border-b-4 border-ink"></div>
+    <div id="curtainLayerInk" class="curtain-layer absolute inset-0 bg-ink border-t-4 border-chili flex items-center justify-center px-6">
+      <div class="flex flex-col items-center gap-3 text-center">
+        <div class="w-12 h-12 bg-chili border-2 border-cream flex items-center justify-center text-cream shadow-hard-xs">
+          <i data-lucide="flame" class="w-6 h-6 stroke-[2.5]"></i>
+        </div>
+        <span id="curtainRouteLabel" class="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-wider text-cream">
+          CRUNCHBITE
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP STREET TICKER ==================== -->
+  <div class="bg-ink text-cream border-b-2 border-ink overflow-hidden py-2 ticker-wrap select-none">
+    <div class="ticker-track font-mono text-[11px] sm:text-xs font-bold uppercase tracking-widest">
+      <div class="flex items-center gap-6 sm:gap-8 px-4">
+        <span class="flex items-center gap-2 text-mustard">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          100% SMASHED BEEF PATTIES
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="ticket" class="w-3.5 h-3.5 text-chili"></i>
+          USE CODE <span class="bg-mustard text-ink px-1.5 py-0.5 rounded-sm">CRUNCH15</span> FOR 15% OFF
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-3.5 h-3.5 text-mustard"></i>
+          FREE DELIVERY OVER RP 100.000
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-chili"></i>
+          HOT OFF THE FLAT-TOP TILL MIDNIGHT
+        </span>
+        <span>•</span>
+      </div>
+      <div class="flex items-center gap-6 sm:gap-8 px-4" aria-hidden="true">
+        <span class="flex items-center gap-2 text-mustard">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          100% SMASHED BEEF PATTIES
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="ticket" class="w-3.5 h-3.5 text-chili"></i>
+          USE CODE <span class="bg-mustard text-ink px-1.5 py-0.5 rounded-sm">CRUNCH15</span> FOR 15% OFF
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="truck" class="w-3.5 h-3.5 text-mustard"></i>
+          FREE DELIVERY OVER RP 100.000
+        </span>
+        <span>•</span>
+        <span class="flex items-center gap-2">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-chili"></i>
+          HOT OFF THE FLAT-TOP TILL MIDNIGHT
+        </span>
+        <span>•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header id="navbar" class="site-navbar sticky top-0 z-40 bg-cream/95 backdrop-blur-sm border-b-2 border-ink">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+        <!-- Wordmark Logo -->
+        <a href="#/home" data-nav-link="home" class="flex items-center gap-2.5 sm:gap-3 min-h-[44px] py-1 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 bg-chili border-2 border-ink shadow-hard-xs flex items-center justify-center text-cream group-hover:bg-mustard group-hover:text-ink transition-colors shrink-0">
+            <i data-lucide="flame" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]"></i>
+          </div>
+          <div class="leading-none">
+            <span class="font-display text-lg sm:text-2xl font-extrabold tracking-tight uppercase block">
+              Crunch<span class="text-chili">Bite</span>
+            </span>
+            <span class="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-ink/70">
+              Street-Food Kitchen
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav id="desktopNav" class="hidden md:flex items-center gap-2" aria-label="Primary Navigation">
+          <a href="#/home" data-nav-link="home" class="px-4 py-2 font-heading font-bold text-sm uppercase tracking-wide bg-mustard border-2 border-ink shadow-hard-xs transition-all">
+            Home
+          </a>
+          <a href="#/menu" data-nav-link="menu" class="px-4 py-2 font-heading font-bold text-sm uppercase tracking-wide hover:bg-mustard border-2 border-transparent hover:border-ink transition-all">
+            Menu
+          </a>
+          <a href="#/deals" data-nav-link="deals" class="px-4 py-2 font-heading font-bold text-sm uppercase tracking-wide hover:bg-mustard border-2 border-transparent hover:border-ink transition-all">
+            Deals &amp; Combos
+          </a>
+          <a href="#/locations" data-nav-link="locations" class="px-4 py-2 font-heading font-bold text-sm uppercase tracking-wide hover:bg-mustard border-2 border-transparent hover:border-ink transition-all">
+            Locations &amp; Story
+          </a>
+        </nav>
+
+        <!-- Right Controls (44px+ Touch Targets) -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="tactile-btn bg-mustard text-ink min-h-[44px] min-w-[44px] px-3 sm:px-4 py-2 font-heading font-bold text-sm flex items-center justify-center gap-2"
+            aria-label="Open shopping cart"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4 stroke-[2.5]"></i>
+            <span class="hidden sm:inline uppercase tracking-wide">Bag</span>
+            <span
+              id="cartBadgeCount"
+              class="font-mono text-xs font-bold bg-ink text-cream px-1.5 py-0.5 min-w-[22px] text-center"
+            >0</span>
+          </button>
+
+          <button
+            id="mobileMenuToggleBtn"
+            type="button"
+            class="md:hidden tactile-btn bg-white text-ink w-11 h-11 flex items-center justify-center"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenuPanel"
+          >
+            <i data-lucide="menu" id="mobileMenuIcon" class="w-5 h-5 stroke-[2.5]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer & Backdrop -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden fixed inset-x-0 top-[66px] bottom-0 z-40">
+      <div id="mobileMenuBackdrop" data-action="close-mobile-menu" class="fixed inset-x-0 top-[66px] bottom-0 bg-ink/60 backdrop-blur-[2px]"></div>
+
+      <nav
+        id="mobileMenuPanel"
+        data-lenis-prevent
+        class="mobile-drawer-panel relative z-10 bg-cream-deep border-b-2 border-ink shadow-hard-lg max-h-[calc(100dvh-66px)] overflow-y-auto overscroll-contain px-4 py-5 space-y-3"
+        aria-label="Mobile Navigation"
+      >
+        <a href="#/home" data-nav-link="home" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 bg-mustard border-2 border-ink shadow-hard-xs font-heading font-bold text-sm uppercase">
+          <span class="flex items-center gap-2.5"><i data-lucide="home" class="w-4 h-4"></i> Home</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#/menu" data-nav-link="menu" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 bg-white border-2 border-ink shadow-hard-xs font-heading font-bold text-sm uppercase">
+          <span class="flex items-center gap-2.5"><i data-lucide="utensils" class="w-4 h-4"></i> Menu (22 Items)</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#/deals" data-nav-link="deals" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 bg-white border-2 border-ink shadow-hard-xs font-heading font-bold text-sm uppercase">
+          <span class="flex items-center gap-2.5"><i data-lucide="tag" class="w-4 h-4"></i> Deals &amp; Combos</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <a href="#/locations" data-nav-link="locations" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-3 bg-white border-2 border-ink shadow-hard-xs font-heading font-bold text-sm uppercase">
+          <span class="flex items-center gap-2.5"><i data-lucide="map-pin" class="w-4 h-4"></i> Locations &amp; Story</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+
+        <div class="pt-3 mt-2 border-t-2 border-ink/15 flex items-center justify-between gap-3">
+          <span class="font-mono text-[11px] font-bold uppercase text-ink/75">
+            Promo: <span class="bg-ink text-mustard px-1.5 py-0.5">CRUNCH15</span>
+          </span>
+          <button
+            type="button"
+            data-action="claim-promo"
+            class="tactile-btn bg-chili text-cream min-h-[44px] px-4 py-2 font-heading font-bold text-xs uppercase tracking-wider"
+          >
+            Apply 15% Off
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MULTI-PAGE VIEWPORT STAGE ==================== -->
+  <main id="pageStage" class="flex-grow page-stage">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" data-page="home">
+      <!-- HERO: EDITORIAL STREET-FOOD GRID -->
+      <div class="relative border-b-2 border-ink py-8 sm:py-16 lg:py-20 page-enter-block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            <!-- Left Column: Copy & Actions -->
+            <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+              <div class="inline-flex items-center gap-2 bg-white border-2 border-ink shadow-hard-xs px-3 py-1.5">
+                <span class="w-2.5 h-2.5 bg-chili border border-ink inline-block shrink-0"></span>
+                <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider">Est. 2024 • Senopati &amp; Central</span>
+              </div>
+
+              <h1 class="font-display hero-display font-extrabold uppercase tracking-tight text-ink">
+                Smashed Hard.<br />
+                <span class="inline-block bg-mustard px-2 border-2 border-ink shadow-hard-sm mt-2 -rotate-1">Fried Loud.</span>
+              </h1>
+
+              <p class="text-sm sm:text-lg text-ink/80 max-w-xl font-medium leading-relaxed">
+                Lace-edged beef patties seared to order, double-dredged buttermilk chicken, and molten cheese fries—built without shortcuts for serious late-night cravings.
+              </p>
+
+              <!-- Tactile CTAs (44px+ touch height, fluid stack on 360px) -->
+              <div class="flex flex-col min-[420px]:flex-row flex-wrap items-stretch min-[420px]:items-center gap-3 sm:gap-4 pt-1">
+                <a href="#/menu" data-nav-link="menu" class="tactile-btn bg-chili text-cream min-h-[48px] px-6 sm:px-7 py-3 font-heading font-bold text-sm sm:text-base uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
+                  <span>Order From Menu</span>
+                  <i data-lucide="arrow-up-right" class="w-5 h-5 stroke-[2.5]"></i>
+                </a>
+                <a href="#/deals" data-nav-link="deals" class="tactile-btn bg-mustard text-ink min-h-[48px] px-6 py-3 font-heading font-bold text-sm sm:text-base uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                  <i data-lucide="tag" class="w-4 h-4 stroke-[2.5]"></i>
+                  <span>Deals &amp; Combos</span>
+                </a>
+              </div>
+
+              <!-- Editorial Proof Grid -->
+              <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-4 sm:pt-6 max-w-xl">
+                <div class="bg-white border-2 border-ink p-2.5 sm:p-3 shadow-hard-xs">
+                  <div class="flex items-center gap-1 text-chili mb-1">
+                    <i data-lucide="beef" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase">100%</span>
+                  </div>
+                  <p class="font-heading font-bold text-[11px] sm:text-sm uppercase leading-tight">Aged Chuck Beef</p>
+                </div>
+                <div class="bg-white border-2 border-ink p-2.5 sm:p-3 shadow-hard-xs">
+                  <div class="flex items-center gap-1 text-ink mb-1">
+                    <i data-lucide="timer" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-mustard-dark shrink-0"></i>
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase">12 MIN</span>
+                  </div>
+                  <p class="font-heading font-bold text-[11px] sm:text-sm uppercase leading-tight">Flat-Top To Bag</p>
+                </div>
+                <div class="bg-white border-2 border-ink p-2.5 sm:p-3 shadow-hard-xs">
+                  <div class="flex items-center gap-1 text-mint mb-1">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold uppercase">HALAL</span>
+                  </div>
+                  <p class="font-heading font-bold text-[11px] sm:text-sm uppercase leading-tight">Certified Kitchen</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Featured Street-Food Spotlight Card -->
+            <div class="lg:col-span-5">
+              <div class="relative max-w-md mx-auto">
+                <!-- Rotated Accent Stamp -->
+                <div class="hidden sm:flex absolute -top-5 -right-4 z-20 bg-mustard border-2 border-ink shadow-hard-sm px-3.5 py-2 rotate-6 flex-col items-center">
+                  <span class="font-mono text-[10px] font-bold uppercase">House Favorite</span>
+                  <span class="font-display text-lg font-extrabold leading-none">Rp 56.000</span>
+                </div>
+
+                <div class="bg-white border-2 border-ink shadow-hard-lg p-3 sm:p-4">
+                  <div class="relative aspect-[16/11] sm:aspect-[4/3] border-2 border-ink overflow-hidden bg-cream-deep">
+                    <img
+                      src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=80"
+                      alt="BBQ Bacon Stack Burger"
+                      class="w-full h-full object-cover"
+                      loading="eager"
+                    />
+                    <div class="absolute top-2.5 left-2.5 bg-ink text-cream px-2.5 py-1 font-mono text-[10px] sm:text-[11px] font-bold uppercase flex items-center gap-1.5">
+                      <i data-lucide="flame" class="w-3.5 h-3.5 text-chili"></i>
+                      <span>#1 Best Seller</span>
+                    </div>
+                    <div class="sm:hidden absolute bottom-2.5 right-2.5 bg-mustard text-ink border-2 border-ink shadow-hard-xs px-2.5 py-1 font-mono text-xs font-bold">
+                      Rp 56.000
+                    </div>
+                  </div>
+
+                  <div class="pt-3.5 sm:pt-4 flex items-end justify-between gap-3 sm:gap-4">
+                    <div class="min-w-0">
+                      <span class="font-mono text-[11px] font-bold uppercase text-chili">Featured Drop</span>
+                      <h2 class="font-heading text-lg sm:text-xl font-bold uppercase text-ink truncate">BBQ Bacon Stack</h2>
+                      <p class="text-xs text-ink/75 mt-1 line-clamp-2">Twin smashed beef patties, smoky grilled beef bacon strips, sharp cheddar, and thick hickory BBQ glaze.</p>
+                    </div>
+                    <button
+                      type="button"
+                      data-action="open-modal"
+                      data-product-id="4"
+                      class="tactile-btn bg-chili text-cream min-h-[44px] px-4 py-2.5 font-heading font-bold text-xs uppercase tracking-wider shrink-0 flex items-center gap-1.5"
+                    >
+                      <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+                      <span>Build</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME SIGNATURE PICKS -->
+      <div class="py-12 sm:py-16 border-b-2 border-ink page-enter-block" style="transition-delay: 50ms;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-8">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase bg-mustard border-2 border-ink px-2.5 py-1 shadow-hard-xs inline-block mb-3">
+                Kitchen Hits
+              </span>
+              <h2 class="font-display section-display font-extrabold uppercase tracking-tight">
+                Featured Signatures
+              </h2>
+            </div>
+            <a href="#/menu" data-nav-link="menu" class="tactile-btn bg-white text-ink min-h-[44px] px-5 py-2.5 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 self-start sm:self-auto">
+              <span>Explore All 22 Items</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+            </a>
+          </div>
+
+          <div id="homeFeaturedGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Rendered dynamically from state.menu -->
+          </div>
+        </div>
+      </div>
+
+      <!-- HOME QUICK HIGHLIGHTS -->
+      <div class="py-10 sm:py-14 bg-mustard/20 page-enter-block" style="transition-delay: 100ms;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            <div class="reveal-on-scroll bg-chili text-cream border-2 border-ink shadow-hard p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-mustard">
+                  <i data-lucide="ticket" class="w-4 h-4"></i>
+                  <span>Combo Bundles &amp; Promo</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase mt-2">
+                  Save Up To 26% On Mega Combos
+                </h3>
+                <p class="text-xs sm:text-sm text-cream/85 mt-2 leading-relaxed">
+                  Stack your meal with Solo Feast, Duo Smash, or Midnight Party buckets—plus use code <span class="font-mono bg-ink text-mustard px-1.5 py-0.5 font-bold">CRUNCH15</span> for 15% off at checkout.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="#/deals" data-nav-link="deals" class="tactile-btn bg-mustard text-ink min-h-[44px] px-5 py-2.5 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                  <span>View Deals &amp; Combos</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                </a>
+                <button type="button" data-action="claim-promo" class="tactile-btn bg-white text-ink min-h-[44px] px-4 py-2.5 font-heading font-bold text-xs uppercase tracking-wider">
+                  Claim CRUNCH15
+                </button>
+              </div>
+            </div>
+
+            <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-chili">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  <span>Two Jakarta Joints</span>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold uppercase mt-2">
+                  Open Late Till Midnight
+                </h3>
+                <p class="text-xs sm:text-sm text-ink/75 mt-2 leading-relaxed">
+                  Visit Senopati HQ or Grand Indonesia West Mall for counter service, cold sodas, and our flat-top burger story.
+                </p>
+              </div>
+              <div>
+                <a href="#/locations" data-nav-link="locations" class="tactile-btn bg-ink text-cream min-h-[44px] px-5 py-2.5 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2">
+                  <span>Locations &amp; Story</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: MENU CATALOG (22 ITEMS) ==================== -->
+    <section id="page-menu" data-page="menu" class="hidden py-8 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10 page-enter-block">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-mustard border-2 border-ink px-3 py-1 font-mono text-xs font-bold uppercase mb-3 shadow-hard-xs">
+              <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+              <span>22-Item Kitchen Board</span>
+            </div>
+            <h1 class="font-display page-display font-extrabold uppercase tracking-tight">
+              The Menu
+            </h1>
+          </div>
+          <p class="text-sm sm:text-base text-ink/75 max-w-md font-medium">
+            Hit Quick Add for instant cravings, or tap any card to customize stack size, heat level, and extra sauces.
+          </p>
+        </div>
+
+        <!-- Search + Sort + Quick-Filter Chips Control Bar -->
+        <div class="bg-white border-2 border-ink shadow-hard p-3.5 sm:p-4 mb-5 sm:mb-6 space-y-3.5 sm:space-y-4 page-enter-block" style="transition-delay: 45ms;">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+
+            <!-- Real-Time Search (16px text-base prevents iOS auto-zoom) -->
+            <div class="md:col-span-7 relative flex items-center">
+              <i data-lucide="search" class="w-4 h-4 text-ink/60 absolute left-3.5 pointer-events-none"></i>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Search burgers, wings, fries, shakes..."
+                autocomplete="off"
+                class="w-full min-h-[44px] pl-10 pr-12 py-2 bg-cream border-2 border-ink font-sans text-base sm:text-sm font-semibold placeholder:text-ink/45 focus:outline-none focus:bg-white focus:ring-2 focus:ring-mustard"
+                aria-label="Search menu items"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                class="hidden absolute right-0.5 w-11 h-11 bg-ink text-cream items-center justify-center hover:bg-chili transition-colors"
+                aria-label="Clear search"
+              >
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Sort Dropdown + Match Count -->
+            <div class="md:col-span-5 grid grid-cols-12 gap-2.5 items-center">
+              <div class="col-span-8 sm:col-span-8 flex items-center gap-2">
+                <label for="sortSelect" class="font-mono text-xs font-bold uppercase shrink-0 text-ink/70">Sort:</label>
+                <div class="relative w-full">
+                  <select
+                    id="sortSelect"
+                    class="w-full min-h-[44px] appearance-none bg-cream border-2 border-ink px-3 py-2 pr-9 font-heading font-bold text-base sm:text-sm uppercase cursor-pointer focus:outline-none focus:bg-white"
+                    aria-label="Sort menu items"
+                  >
+                    <option value="popular">Popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+              </div>
+
+              <div class="col-span-4 flex items-center justify-end">
+                <span id="resultsCount" class="font-mono text-xs font-bold uppercase bg-cream-deep border-2 border-ink min-h-[44px] px-2.5 flex items-center justify-center w-full text-center">
+                  22 Items
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggleable Quick-Filter Tag Chips (Single-row horizontal touch scroll on mobile) -->
+          <div class="pt-3 border-t border-ink/15 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-2.5">
+            <span class="font-mono text-[11px] font-bold uppercase text-ink/60 shrink-0">Quick Filters:</span>
+            <div id="quickFilterChips" class="flex items-center gap-2 overflow-x-auto pb-1.5 sm:pb-0 no-scrollbar touch-scroll-row sm:flex-wrap sm:overflow-visible">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Single-row horizontal touch scroll on mobile) -->
+        <div
+          id="categoryTabs"
+          class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-6 sm:mb-8 no-scrollbar touch-scroll-row page-enter-block"
+          style="transition-delay: 80ms;"
+          role="tablist"
+          aria-label="Menu Categories"
+        >
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Menu Grid (Event Delegated & Rendered Strictly From state) -->
+        <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 page-enter-block" style="transition-delay: 110ms;">
+          <!-- Populated dynamically -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: DEALS & COMBOS ==================== -->
+    <section id="page-deals" data-page="deals" class="hidden py-8 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 page-enter-block">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase bg-chili text-cream border-2 border-ink px-2.5 py-1 shadow-hard-xs inline-block mb-3">
+              Value Combos &amp; Drops
+            </span>
+            <h1 class="font-display page-display font-extrabold uppercase tracking-tight">
+              Deals &amp; Combos
+            </h1>
+          </div>
+          <p class="text-sm font-medium text-ink/80 max-w-md">
+            Curated meal boxes built for solo grinders, late-night duos, or full crew hangouts. Quick-add in one tap or customize spice &amp; extras.
+          </p>
+        </div>
+
+        <!-- Promo Code Spotlight Banner -->
+        <div class="bg-chili text-cream border-2 border-ink shadow-hard p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5 page-enter-block" style="transition-delay: 45ms;">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-mustard">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Active Kitchen Promo</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold uppercase leading-tight">
+              Enter <span class="font-mono bg-ink text-mustard px-2.5 py-0.5 border border-cream/30">CRUNCH15</span> For 15% OFF
+            </h2>
+            <p class="text-xs sm:text-sm text-cream/85">
+              Valid on all menu items &amp; mega combos. Orders above Rp 100.000 automatically score FREE delivery.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              data-action="claim-promo"
+              class="tactile-btn bg-mustard text-ink min-h-[44px] px-5 py-3 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 w-full sm:w-auto"
+            >
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>Apply &amp; Open Bag</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Combos Grid (Event Delegated) -->
+        <div class="page-enter-block" style="transition-delay: 85ms;">
+          <div id="combosGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Perks Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 page-enter-block" style="transition-delay: 120ms;">
+          <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+            <div class="flex items-center gap-2 text-chili font-mono text-xs font-bold uppercase">
+              <i data-lucide="truck" class="w-4 h-4"></i>
+              <span>Free Delivery</span>
+            </div>
+            <h3 class="font-heading text-base font-bold uppercase">Orders Over Rp 100.000</h3>
+            <p class="text-xs text-ink/75">Hit Rp 100.000 subtotal in your bag and delivery drops from Rp 10.000 to zero automatically.</p>
+          </div>
+          <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+            <div class="flex items-center gap-2 text-ink font-mono text-xs font-bold uppercase">
+              <i data-lucide="tag" class="w-4 h-4 text-mustard-dark"></i>
+              <span>15% Off Code</span>
+            </div>
+            <h3 class="font-heading text-base font-bold uppercase">Stack With CRUNCH15</h3>
+            <p class="text-xs text-ink/75">Already discounted combo boxes still qualify for the CRUNCH15 bag promo code.</p>
+          </div>
+          <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+            <div class="flex items-center gap-2 text-mint font-mono text-xs font-bold uppercase">
+              <i data-lucide="package-check" class="w-4 h-4"></i>
+              <span>Heat-Locked Boxes</span>
+            </div>
+            <h3 class="font-heading text-base font-bold uppercase">Crispy On Arrival</h3>
+            <p class="text-xs text-ink/75">Vented street crates keep fries crunchy and smashed patties piping hot from grill to door.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: LOCATIONS & STORY ==================== -->
+    <section id="page-locations" data-page="locations" class="hidden py-8 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
+
+        <!-- Locations & Interior Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-stretch page-enter-block">
+
+          <!-- Left: Outlets Info -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-5 sm:space-y-6">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase bg-white border-2 border-ink px-2.5 py-1 shadow-hard-xs inline-block mb-3">
+                Visit Our Joints
+              </span>
+              <h1 class="font-display page-display font-extrabold uppercase tracking-tight">
+                Cold Drinks. Loud Beats. Hot Grill.
+              </h1>
+              <p class="text-sm sm:text-base text-ink/75 mt-3 max-w-xl font-medium">
+                Walk in for counter service, grab late-night takeaway, or chill at our neon-lit booths with fast Wi-Fi and open-kitchen flat-top views.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div class="bg-white border-2 border-ink shadow-hard p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold uppercase bg-mustard border border-ink px-2 py-0.5">Flagship</span>
+                  <i data-lucide="map-pin" class="w-4 h-4 text-chili"></i>
+                </div>
+                <h2 class="font-heading text-lg font-bold uppercase">Senopati HQ</h2>
+                <p class="text-xs text-ink/75 leading-relaxed">Jl. Senopati No. 45, Kebayoran Baru, South Jakarta</p>
+                <div class="pt-2 border-t border-ink/15 font-mono text-[11px] font-bold space-y-1">
+                  <div class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-chili"></i> 10:00 – 00:00 WIB</div>
+                  <div class="flex items-center gap-1.5 text-mint"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> Dine-In &amp; Pick-Up</div>
+                </div>
+              </div>
+
+              <div class="bg-white border-2 border-ink shadow-hard p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-[11px] font-bold uppercase bg-cream-deep border border-ink px-2 py-0.5">Central</span>
+                  <i data-lucide="map-pin" class="w-4 h-4 text-chili"></i>
+                </div>
+                <h2 class="font-heading text-lg font-bold uppercase">Grand Indonesia</h2>
+                <p class="text-xs text-ink/75 leading-relaxed">West Mall Level 3A, Jl. M.H. Thamrin, Central Jakarta</p>
+                <div class="pt-2 border-t border-ink/15 font-mono text-[11px] font-bold space-y-1">
+                  <div class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5 text-chili"></i> 10:00 – 22:00 WIB</div>
+                  <div class="flex items-center gap-1.5 text-mint"><i data-lucide="check-square" class="w-3.5 h-3.5"></i> Express Counter</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Promo Code Banner Box -->
+            <div class="bg-chili text-cream border-2 border-ink shadow-hard p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase text-mustard">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                  <span>Limited Street Offer</span>
+                </div>
+                <p class="font-heading text-lg sm:text-xl font-bold mt-1">
+                  Enter <span class="font-mono bg-ink text-mustard px-2 py-0.5 border border-cream/30">CRUNCH15</span> for 15% OFF your bag
+                </p>
+              </div>
+              <button
+                type="button"
+                data-action="claim-promo"
+                class="tactile-btn bg-mustard text-ink min-h-[44px] px-5 py-2.5 font-heading font-bold text-xs uppercase tracking-wider shrink-0 flex items-center justify-center gap-2 w-full sm:w-auto"
+              >
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>Apply &amp; Open Bag</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Joint Photo Card -->
+          <div class="lg:col-span-5">
+            <div class="h-full min-h-[260px] sm:min-h-[300px] bg-white border-2 border-ink shadow-hard-lg p-3 flex flex-col">
+              <div class="relative flex-1 border-2 border-ink overflow-hidden bg-ink">
+                <img
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+                  alt="CrunchBite Senopati Restaurant Interior"
+                  class="w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div class="absolute bottom-3 left-3 right-3 bg-cream border-2 border-ink p-3 shadow-hard-sm flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-mono text-[10px] font-bold uppercase text-chili">Now Grilling</p>
+                    <p class="font-heading text-sm font-bold uppercase">Late Night Smash Sessions</p>
+                  </div>
+                  <i data-lucide="flame" class="w-5 h-5 text-chili shrink-0"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Brand Story & Kitchen Ethos -->
+        <div class="border-t-2 border-ink pt-10 sm:pt-12 page-enter-block" style="transition-delay: 75ms;">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="font-mono text-xs font-bold uppercase bg-mustard border-2 border-ink px-2.5 py-1 shadow-hard-xs inline-block">
+                Our Story
+              </span>
+              <h2 class="font-display section-display font-extrabold uppercase leading-tight">
+                Born On A Single 400°F Flat-Top.
+              </h2>
+              <p class="text-sm text-ink/80 leading-relaxed font-medium">
+                CrunchBite started in 2024 in a narrow Senopati alley with one obsession: fix soggy fast food. We grind Australian chuck daily, smash balls onto seasoned steel for crisp lacy edges, and brine our fried chicken in spiced buttermilk for 24 hours.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+                <span class="font-mono text-xs font-bold text-chili">01 // DAILY GRIND</span>
+                <h3 class="font-heading text-base font-bold uppercase">Never Frozen Beef</h3>
+                <p class="text-xs text-ink/75 leading-relaxed">Every patty is pressed fresh to order on cast-iron steel so the crust caramelizes while the center stays juicy.</p>
+              </div>
+              <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+                <span class="font-mono text-xs font-bold text-chili">02 // DOUBLE DREDGE</span>
+                <h3 class="font-heading text-base font-bold uppercase">Shatteringly Crisp</h3>
+                <p class="text-xs text-ink/75 leading-relaxed">Our buttermilk chicken and hand-cut onion rings are double-battered in small batches for lasting crunch.</p>
+              </div>
+              <div class="reveal-on-scroll bg-white border-2 border-ink shadow-hard-sm p-5 space-y-2">
+                <span class="font-mono text-xs font-bold text-chili">03 // DIRECT LINE</span>
+                <h3 class="font-heading text-base font-bold uppercase">Events &amp; Crew Drops</h3>
+                <p class="text-xs text-ink/75 leading-relaxed">Need 30+ burger boxes for a studio shoot or late-night hackathon? Email <span class="font-mono font-bold">kitchen@crunchbite.id</span>.</p>
+              </div>
+              <div class="reveal-on-scroll bg-ink text-cream border-2 border-ink shadow-hard-sm p-5 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="font-mono text-xs font-bold text-mustard">READY TO EAT?</span>
+                  <h3 class="font-heading text-base font-bold uppercase mt-1">Build Your Order Now</h3>
+                </div>
+                <a href="#/menu" data-nav-link="menu" class="tactile-btn bg-mustard text-ink min-h-[44px] px-4 py-2 font-heading font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
+                  <span>Open Menu</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-ink text-cream border-t-2 border-ink py-10 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 sm:pb-10 border-b border-cream/15">
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 bg-chili border-2 border-cream flex items-center justify-center text-cream">
+              <i data-lucide="flame" class="w-5 h-5"></i>
+            </div>
+            <span class="font-display text-xl font-extrabold uppercase">Crunch<span class="text-mustard">Bite</span></span>
+          </div>
+          <p class="text-xs text-cream/70 leading-relaxed">
+            No-nonsense street-food burger bar. Smashed to order, fried loud, served hot.
+          </p>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="#/menu" data-nav-link="menu" class="w-11 h-11 border border-cream/30 hover:border-mustard hover:bg-mustard hover:text-ink flex items-center justify-center transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#/deals" data-nav-link="deals" class="w-11 h-11 border border-cream/30 hover:border-mustard hover:bg-mustard hover:text-ink flex items-center justify-center transition-colors" aria-label="Twitter">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#/locations" data-nav-link="locations" class="w-11 h-11 border border-cream/30 hover:border-mustard hover:bg-mustard hover:text-ink flex items-center justify-center transition-colors" aria-label="YouTube">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-mustard">Kitchen Hours</h3>
+          <ul class="text-xs text-cream/75 space-y-2 font-mono">
+            <li class="flex justify-between gap-2"><span>Mon – Thu:</span><span class="text-cream">10:00 – 22:00</span></li>
+            <li class="flex justify-between gap-2"><span>Fri – Sun:</span><span class="text-cream">10:00 – 00:00</span></li>
+            <li class="flex justify-between gap-2"><span>Delivery:</span><span class="text-mustard">Open Daily</span></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-mustard">Headquarters</h3>
+          <div class="text-xs text-cream/75 space-y-2">
+            <p class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-chili shrink-0 mt-0.5"></i> Jl. Senopati No. 45, Kebayoran Baru, Jakarta 12190</p>
+            <p class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4 text-chili shrink-0"></i> (021) 555-0199</p>
+            <p class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4 text-chili shrink-0"></i> kitchen@crunchbite.id</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-mono text-xs font-bold uppercase tracking-widest text-mustard">Pages</h3>
+          <ul class="text-xs text-cream/75 space-y-1 font-heading uppercase font-bold">
+            <li><a href="#/home" data-nav-link="home" class="inline-flex items-center min-h-[44px] hover:text-mustard transition-colors">Home</a></li>
+            <li><a href="#/menu" data-nav-link="menu" class="inline-flex items-center min-h-[44px] hover:text-mustard transition-colors">Menu</a></li>
+            <li><a href="#/deals" data-nav-link="deals" class="inline-flex items-center min-h-[44px] hover:text-mustard transition-colors">Deals &amp; Combos</a></li>
+            <li><a href="#/locations" data-nav-link="locations" class="inline-flex items-center min-h-[44px] hover:text-mustard transition-colors">Locations &amp; Story</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-cream/60 text-center sm:text-left">
+        <p>&copy; 2026 CRUNCHBITE STREET KITCHEN. ALL RIGHTS RESERVED.</p>
+        <p>CODE <span class="text-mustard font-bold">CRUNCH15</span> FOR 15% OFF</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING BACK TO TOP BUTTON ==================== -->
+  <button
+    id="backToTopBtn"
+    type="button"
+    class="back-to-top-btn tactile-btn fixed bottom-4 left-4 z-40 bg-mustard text-ink w-11 h-11 flex items-center justify-center"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5 stroke-[2.5]"></i>
+  </button>
+
+  <!-- ==================== DYNAMIC PRODUCT CUSTOMIZATION MODAL (BOTTOM SHEET ON MOBILE) ==================== -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div data-action="close-modal" class="fixed inset-0 bg-ink/70 backdrop-blur-[2px]"></div>
+
+    <div id="customizeModalCard" class="bottom-sheet-card relative z-10 w-full max-w-xl max-h-[92dvh] sm:max-h-[90vh] bg-cream rounded-t-2xl sm:rounded-none border-t-2 border-x-2 border-b-0 sm:border-2 border-ink shadow-hard-lg flex flex-col overflow-hidden">
+
+      <!-- Modal Top Header -->
+      <div class="px-4 sm:px-5 py-3 bg-ink text-cream border-b-2 border-ink shrink-0">
+        <div class="w-12 h-1.5 bg-cream/35 rounded-full mx-auto mb-2 sm:hidden" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <span id="modalCategoryBadge" class="font-mono text-xs font-bold uppercase text-mustard tracking-wider">CUSTOMIZE ORDER</span>
+          <button type="button" data-action="close-modal" class="w-11 h-11 -mr-1.5 bg-chili border border-cream/30 text-cream flex items-center justify-center hover:bg-mustard hover:text-ink transition-colors" aria-label="Close customization modal">
+            <i data-lucide="x" class="w-5 h-5 stroke-[2.5]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Body (Lenis prevented for seamless inner touch scroll) -->
+      <div data-lenis-prevent class="overflow-y-auto overscroll-contain flex-1 p-4 sm:p-5 space-y-5 sm:space-y-6">
+
+        <!-- Product Summary Header -->
+        <div class="flex flex-col sm:flex-row gap-3.5 sm:gap-4 bg-white border-2 border-ink p-3 sm:p-3.5 shadow-hard-xs">
+          <div class="w-full sm:w-28 h-36 sm:h-28 border-2 border-ink overflow-hidden bg-cream-deep shrink-0">
+            <img id="modalProductImage" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div class="flex-1 flex flex-col justify-between min-w-0">
+            <div>
+              <h3 id="modalProductTitle" class="font-display text-lg sm:text-xl font-extrabold uppercase leading-tight text-ink">Product Name</h3>
+              <p id="modalProductDesc" class="text-xs text-ink/75 mt-1.5 leading-relaxed">Product description</p>
+            </div>
+            <div class="mt-3 pt-2 border-t border-ink/15 flex items-center justify-between">
+              <span class="font-mono text-[11px] font-bold uppercase text-ink/60">Base Price</span>
+              <span id="modalBasePrice" class="font-mono text-sm font-bold text-chili">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. Size Selection -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="modalSizeHeading" class="font-heading text-xs font-bold uppercase tracking-wider">1. Choose Size</span>
+            <span class="font-mono text-[10px] font-bold uppercase bg-ink text-cream px-2 py-0.5">Required</span>
+          </div>
+          <div id="modalSizesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- 2. Spice / Style Level -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="modalSpiceHeading" class="font-heading text-xs font-bold uppercase tracking-wider">2. Spice Level</span>
+            <span class="font-mono text-[10px] font-bold uppercase bg-ink text-cream px-2 py-0.5">Required</span>
+          </div>
+          <div id="modalSpicesContainer" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 3. Extra Toppings / Sauces -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="modalToppingsHeading" class="font-heading text-xs font-bold uppercase tracking-wider">3. Extra Toppings</span>
+            <span class="font-mono text-[10px] font-bold uppercase text-ink/60">Optional</span>
+          </div>
+          <div id="modalToppingsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 4. Special Notes (16px on mobile prevents iOS zoom) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="modalNotesInput" class="font-heading text-xs font-bold uppercase tracking-wider">4. Kitchen Notes</label>
+            <span id="modalNotesCount" class="font-mono text-[10px] font-bold text-ink/60">0/120</span>
+          </div>
+          <textarea
+            id="modalNotesInput"
+            rows="2"
+            maxlength="120"
+            placeholder="e.g., Extra crispy fries, sauce on the side, no pickles..."
+            class="w-full p-3 bg-white border-2 border-ink font-sans text-base sm:text-xs font-medium focus:outline-none focus:ring-2 focus:ring-mustard resize-none"
+          ></textarea>
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Action Bar (Thumb-reachable + Safe Area Inset) -->
+      <div class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5 bg-white border-t-2 border-ink shrink-0 space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono">
+          <span class="text-ink/70 uppercase">Unit: <strong id="modalUnitPrice" class="text-ink">Rp 0</strong></span>
+          <span class="text-ink/70 uppercase">Total: <strong id="modalTotalPrice" class="text-chili text-sm">Rp 0</strong></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center border-2 border-ink bg-cream shrink-0">
+            <button
+              type="button"
+              id="modalQtyMinusBtn"
+              data-action="modal-qty-minus"
+              class="w-11 h-12 flex items-center justify-center hover:bg-mustard transition-colors disabled:opacity-40 disabled:cursor-not-allowed border-r-2 border-ink"
+              aria-label="Decrease quantity"
+            >
+              <i data-lucide="minus" class="w-4 h-4 stroke-[2.5]"></i>
+            </button>
+            <span id="modalQtyValue" class="w-10 text-center font-mono text-sm font-bold">1</span>
+            <button
+              type="button"
+              data-action="modal-qty-plus"
+              class="w-11 h-12 flex items-center justify-center hover:bg-mustard transition-colors border-l-2 border-ink"
+              aria-label="Increase quantity"
+            >
+              <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            data-action="add-to-cart"
+            class="tactile-btn flex-1 bg-chili text-cream min-h-[48px] px-4 font-heading font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-between gap-2"
+          >
+            <span>Add To Bag</span>
+            <span id="modalSubmitBtnPrice" class="font-mono">Rp 0</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER (100dvh + FULL-WIDTH MOBILE) ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div id="cartBackdrop" data-action="close-cart" class="fixed inset-0 bg-ink/70 backdrop-blur-[2px] opacity-0 transition-opacity duration-200"></div>
+
+    <div class="fixed inset-y-0 right-0 w-full sm:w-auto max-w-full flex pl-0 sm:pl-10 pointer-events-none">
+      <div id="cartPanel" class="pointer-events-auto w-full sm:w-screen sm:max-w-md h-[100dvh] max-h-[100dvh] bg-cream border-l-0 sm:border-l-2 border-ink flex flex-col transform translate-x-full transition-transform duration-300 ease-out">
+
+        <!-- Header -->
+        <div class="px-4 py-3.5 sm:p-5 bg-ink text-cream border-b-2 border-ink flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 bg-mustard text-ink border border-ink flex items-center justify-center shrink-0">
+              <i data-lucide="shopping-bag" class="w-5 h-5 stroke-[2.5]"></i>
+            </div>
+            <div>
+              <h2 id="cartDrawerTitle" class="font-display text-lg font-extrabold uppercase leading-none">Your Bag</h2>
+              <p id="cartHeaderCount" class="font-mono text-[11px] text-mustard mt-1">0 items</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="clearCartBtn" data-action="clear-cart" class="hidden font-mono text-[11px] font-bold uppercase min-h-[44px] px-3 border border-cream/40 hover:bg-chili hover:border-chili transition-colors">
+              Clear
+            </button>
+            <button type="button" data-action="close-cart" class="w-11 h-11 bg-chili text-cream flex items-center justify-center hover:bg-mustard hover:text-ink transition-colors" aria-label="Close bag">
+              <i data-lucide="x" class="w-5 h-5 stroke-[2.5]"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Line Items + Upsell (Lenis prevented for inner touch scroll) -->
+        <div data-lenis-prevent class="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-4">
+          <div id="cartItemsContainer" class="space-y-3.5"></div>
+          <div id="cartUpsellContainer" class="hidden"></div>
+        </div>
+
+        <!-- Cart Footer (Promo 16px, Breakdown, Checkout + Safe Area Inset) -->
+        <div class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5 bg-white border-t-2 border-ink space-y-3.5 shrink-0">
+
+          <!-- Promo Code Form -->
+          <div>
+            <label for="promoCodeInput" class="font-mono text-[11px] font-bold uppercase text-ink/70 block mb-1.5">
+              Promo Code <span class="text-chili">(Try: CRUNCH15)</span>
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="promoCodeInput"
+                type="text"
+                placeholder="ENTER CODE"
+                autocomplete="off"
+                class="flex-1 min-w-0 min-h-[44px] px-3 py-2 bg-cream border-2 border-ink font-mono text-base sm:text-sm font-bold uppercase focus:outline-none focus:bg-white"
+              />
+              <button
+                type="button"
+                id="applyPromoBtn"
+                data-action="apply-promo"
+                class="tactile-btn bg-mustard text-ink min-h-[44px] px-4 py-2 font-heading font-bold text-xs uppercase shrink-0"
+              >
+                Apply
+              </button>
+            </div>
+            <div id="promoFeedbackBox" class="hidden mt-2 text-xs font-mono font-bold items-center justify-between gap-2 px-2.5 py-1 border border-ink">
+              <span id="promoFeedbackText"></span>
+              <button type="button" id="removePromoBtn" data-action="remove-promo" class="hidden underline text-[11px] uppercase hover:text-chili min-h-[44px] px-2">Remove</button>
+            </div>
+          </div>
+
+          <!-- Itemized Breakdown -->
+          <div id="cartSummaryBreakdown" class="space-y-1.5 pt-3 border-t-2 border-ink/15 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-ink/70">Subtotal</span>
+              <span id="summarySubtotal" class="font-bold">Rp 0</span>
+            </div>
+            <div id="summaryDiscountRow" class="hidden justify-between text-mint font-bold">
+              <span id="summaryDiscountLabel">Discount (15%)</span>
+              <span id="summaryDiscount">-Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ink/70">Tax (PB1 10%)</span>
+              <span id="summaryTax" class="font-bold">Rp 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-ink/70">Delivery</span>
+              <span id="summaryDelivery" class="font-bold">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-baseline pt-2.5 mt-2 border-t-2 border-ink text-sm">
+              <span class="font-heading font-bold uppercase">Grand Total</span>
+              <span id="summaryGrandTotal" class="font-mono text-lg font-bold text-chili">Rp 0</span>
+            </div>
+          </div>
+
+          <!-- Checkout CTA -->
+          <button
+            type="button"
+            id="checkoutBtn"
+            data-action="checkout"
+            class="tactile-btn w-full bg-chili text-cream min-h-[48px] py-3 px-5 font-heading font-bold text-sm uppercase tracking-wider flex items-center justify-center gap-2"
+          >
+            <span>Checkout Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE DIGITAL RECEIPT & LIVE ORDER TRACKER ==================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div data-action="close-receipt" class="fixed inset-0 bg-ink/75 backdrop-blur-[2px]"></div>
+
+    <div id="receiptModalCard" class="bottom-sheet-card relative z-10 w-full max-w-md max-h-[92dvh] sm:max-h-[90vh] bg-white rounded-t-2xl sm:rounded-none border-t-2 border-x-2 border-b-0 sm:border-2 border-ink shadow-hard-lg flex flex-col overflow-hidden">
+      <div class="bg-mint text-cream px-4 sm:px-5 py-3 border-b-2 border-ink shrink-0">
+        <div class="w-12 h-1.5 bg-cream/40 rounded-full mx-auto mb-2 sm:hidden" aria-hidden="true"></div>
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 stroke-[2.5]"></i>
+            <span id="receiptTitle" class="font-heading font-bold text-sm uppercase tracking-wide">Order Tracker &amp; Receipt</span>
+          </div>
+          <button type="button" data-action="close-receipt" class="w-11 h-11 -mr-1.5 bg-ink text-cream flex items-center justify-center hover:bg-mustard hover:text-ink transition-colors" aria-label="Close receipt">
+            <i data-lucide="x" class="w-5 h-5 stroke-[2.5]"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Tracker + Receipt Body (Lenis prevented) -->
+      <div id="receiptBody" data-lenis-prevent class="overflow-y-auto overscroll-contain flex-1 p-4 sm:p-5 font-mono text-xs space-y-4 bg-cream/40"></div>
+
+      <div class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-white border-t-2 border-ink grid grid-cols-2 gap-3 shrink-0">
+        <button
+          type="button"
+          data-action="copy-receipt"
+          class="tactile-btn bg-mustard text-ink min-h-[44px] py-2.5 px-3 font-heading font-bold text-xs uppercase flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copy Receipt</span>
+        </button>
+        <button
+          type="button"
+          data-action="new-order"
+          class="tactile-btn bg-chili text-cream min-h-[44px] py-2.5 px-3 font-heading font-bold text-xs uppercase flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          <span>New Order</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastEl"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 z-[60] sm:max-w-sm bg-ink text-cream border-2 border-ink shadow-hard px-4 py-3 flex items-center gap-3 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-200"
+  >
+    <div id="toastIconBox" class="w-7 h-7 bg-mustard text-ink flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+    </div>
+    <p id="toastMessage" class="font-heading text-xs font-bold uppercase tracking-wide leading-snug"></p>
+  </div>
+
+  <!-- ==================== MODULAR JAVASCRIPT FILES ==================== -->
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
